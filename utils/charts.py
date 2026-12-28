@@ -168,12 +168,13 @@ def segment_performance(df):
 
 def discount_impact(df):
     """Show how discount levels affect profit margins."""
-    df['Discount Range'] = pd.cut(df['Discount'], 
+    chart_data = df.copy()
+    chart_data['Discount Range'] = pd.cut(chart_data['Discount'], 
                                    bins=[0, 0.01, 0.2, 0.4, 0.6, 1.0],
                                    labels=['No Discount', '1-20%', '21-40%', '41-60%', '60%+'],
                                    include_lowest=True)
 
-    discount_data = df.groupby('Discount Range').agg({
+    discount_data = chart_data.groupby('Discount Range').agg({
         'Profit Margin': 'mean',
         'Sales': 'sum',
         'Order ID': 'count'
